@@ -51,6 +51,7 @@ Columns: `S.No.`, `Name`, `Location`, `Year`, `Kilometers_Driven`, `Fuel_Type`, 
 | Lasso Regression   | 0.9227     | 0.2056     | 0.1533     | 8.86%      |
 | Decision Tree      | 0.9047     | 0.2283     | 0.1587     | 8.92%      |
 | **Random Forest**  | **0.9417** | **0.1786** | **0.1261** | **7.33%**  |
+> Ridge and Lasso converge to essentially the OLS solution here — the linear model isn't overfitting (train R² 0.927 ≈ test R² 0.923), so cross-validated regularization had little to constrain and barely shifted the coefficients (the gap shows only at the fourth decimal, e.g. test MAPE 8.857 / 8.856 / 8.858). The meaningful improvement comes from the tree-based models, which capture non-linear structure the linear models can't.
 
 **Random Forest** was selected as the best model — highest test R² and lowest error across the
 board, while generalizing well (training R² 0.99 vs. test 0.94 indicates only mild overfitting,
@@ -60,11 +61,12 @@ controlled via cross-validated `max_depth` / `min_samples_split` tuning).
 
 ## Key insights
 
-- **Vehicle power** is the dominant price driver (~0.66 feature importance), followed by **year**
-  (age) and **engine** capacity.
+- **Vehicle power** and **engine size** are the dominant price drivers (≈0.22 and ≈0.20
+  feature importance), followed by **year** (age) and whether the car has a **manual
+  transmission**.
 - Higher **kilometers driven** lowers resale value, as expected.
-- Tree-based / ensemble models clearly outperform linear models, confirming that resale price
-  depends on **non-linear** relationships among features.
+- Tree-based / ensemble models clearly outperform linear models, confirming that resale
+  price depends on **non-linear** relationships among features.
 
 ## How to run
 
