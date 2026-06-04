@@ -1,0 +1,14 @@
+# Core data + ML
+pandas
+numpy
+scikit-learn
+
+# Plotting
+matplotlib
+seaborn
+
+# Pretty-printing tables (used in the notebook)
+tabulate
+
+# To run the notebook
+jupyter
