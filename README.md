@@ -69,8 +69,8 @@ controlled via cross-validated `max_depth` / `min_samples_split` tuning).
 ## How to run
 
 ```bash
-git clone https://github.com/rangbull-labs/used-car-price-prediction.git
-cd used-car-price-prediction
+git clone https://github.com/rangbull-labs/machine-learning.git
+cd machine-learning
 pip install -r requirements.txt
 jupyter notebook   # open the .ipynb and run all cells
 ```
